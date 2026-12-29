@@ -1,4 +1,4 @@
-const CACHE_NAME = "mcafee-montfort-tree-2c3aa7bd";
+const CACHE_NAME = "mcafee-montfort-tree-986a62a7";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -29,7 +29,7 @@ self.addEventListener("fetch", (event) => {
   // Network-first for HTML so new tree versions update automatically when online, with offline fallback
   if (event.request.mode === "navigate" || url.pathname.endsWith("index.html") || url.pathname.endsWith("/")) {
     event.respondWith(
-      fetch(event.request)
+      fetch(new Request(event.request, { cache: "no-store" }))
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
