@@ -1,4 +1,4 @@
-const CACHE_NAME = "mcafee-montfort-tree-5f088585";
+const CACHE_NAME = "mcafee-montfort-tree-b0a93241";
 const CORE_ASSETS = [
   "./",
   "./index.html",
